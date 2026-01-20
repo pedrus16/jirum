@@ -1,0 +1,240 @@
+[gd_scene load_steps=13 format=3 uid="uid://tlar6rn45tav"]
+
+[ext_resource type="PackedScene" uid="uid://c7gr74swwthrq" path="res://ui/column.tscn" id="1_fblgx"]
+[ext_resource type="Script" uid="uid://bg4mimlbu5ejq" path="res://ui/main.gd" id="1_t6oic"]
+[ext_resource type="Script" uid="uid://c51g2b6el3b0v" path="res://ui/shop_button.gd" id="3_t6oic"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loxbi"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fc3ap"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vcrq8"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.8047426, 0.80474263, 0.8047425, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.1254902)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6oic"]
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06s8x"]
+bg_color = Color(0.98608106, 0.3472795, 0.6192866, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h17sc"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5686275)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04ebt"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.2564415, 0.63312864, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ar4ev"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9596463, 5.2943824e-06, 0.57507807, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7nk2m"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9596463, 5.2943824e-06, 0.57507807, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t6oic")
+sprint_size = 8
+
+[node name="PanelContainer2" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_loxbi")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer2"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer2/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_fc3ap")
+
+[node name="SprintContainer" type="VBoxContainer" parent="PanelContainer2/HBoxContainer2/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SprintProgress" type="PanelContainer" parent="PanelContainer2/HBoxContainer2/PanelContainer/SprintContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vcrq8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/HBoxContainer2/PanelContainer/SprintContainer/SprintProgress"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer2/HBoxContainer2/PanelContainer/SprintContainer/SprintProgress/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Sprint"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="PanelContainer2/HBoxContainer2/PanelContainer/SprintContainer/SprintProgress/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_t6oic")
+theme_override_styles/fill = SubResource("StyleBoxFlat_06s8x")
+
+[node name="Columns" type="HBoxContainer" parent="PanelContainer2/HBoxContainer2/PanelContainer/SprintContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="ColumnToDo" parent="PanelContainer2/HBoxContainer2/PanelContainer/SprintContainer/Columns" instance=ExtResource("1_fblgx")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "To Do"
+
+[node name="ColumnInProgress" parent="PanelContainer2/HBoxContainer2/PanelContainer/SprintContainer/Columns" instance=ExtResource("1_fblgx")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "In Progress"
+
+[node name="ColumnDone" parent="PanelContainer2/HBoxContainer2/PanelContainer/SprintContainer/Columns" instance=ExtResource("1_fblgx")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "Done"
+
+[node name="Backdrop" type="PanelContainer" parent="PanelContainer2/HBoxContainer2/PanelContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h17sc")
+
+[node name="StartSprintButton" type="Button" parent="PanelContainer2/HBoxContainer2/PanelContainer/Backdrop"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_04ebt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ar4ev")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7nk2m")
+text = "START NEW SPRINT"
+
+[node name="StatsContainer" type="VBoxContainer" parent="PanelContainer2/HBoxContainer2"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2/HBoxContainer2/StatsContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="SprintCount" type="VBoxContainer" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer/SprintCount"]
+layout_mode = 2
+text = "Sprints Completed"
+
+[node name="SprintCountLabel" type="Label" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer/SprintCount"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 2
+
+[node name="TicketCount" type="VBoxContainer" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer/TicketCount"]
+layout_mode = 2
+text = "Tickets Done"
+
+[node name="TicketCountLabel" type="Label" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer/TicketCount"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 2
+
+[node name="Money" type="VBoxContainer" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer/Money"]
+layout_mode = 2
+text = "Money"
+
+[node name="MoneyLabel" type="Label" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer/Money"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0€"
+horizontal_alignment = 2
+
+[node name="ShopButton" type="Button" parent="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer" node_paths=PackedStringArray("container")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+text = "Shop"
+script = ExtResource("3_t6oic")
+container = NodePath("../../../../../DialogContainer")
+
+[node name="DialogContainer" type="CenterContainer" parent="PanelContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[connection signal="ticket_completed" from="PanelContainer2/HBoxContainer2/PanelContainer/SprintContainer/Columns/ColumnInProgress" to="." method="_on_column_in_progress_ticket_completed"]
+[connection signal="pressed" from="PanelContainer2/HBoxContainer2/PanelContainer/Backdrop/StartSprintButton" to="." method="_on_start_sprint_button_pressed"]
+[connection signal="pressed" from="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer/ShopButton" to="PanelContainer2/HBoxContainer2/StatsContainer/MarginContainer/VBoxContainer/ShopButton" method="_on_pressed"]

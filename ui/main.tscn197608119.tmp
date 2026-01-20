@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://tlar6rn45tav"]
+
+[ext_resource type="PackedScene" uid="uid://c7gr74swwthrq" path="res://ui/column.tscn" id="1_fblgx"]
+[ext_resource type="Script" uid="uid://bg4mimlbu5ejq" path="res://ui/main.gd" id="1_t6oic"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t6oic")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="ColumnToDo" parent="HBoxContainer" instance=ExtResource("1_fblgx")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "To Do 🪵"
+
+[node name="ColumnInProgress" parent="HBoxContainer" instance=ExtResource("1_fblgx")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "In Progress 🔨"
+
+[node name="ColumnDone" parent="HBoxContainer" instance=ExtResource("1_fblgx")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "Done ✅"
+
+[connection signal="ticket_completed" from="HBoxContainer/ColumnToDo" to="." method="_on_column_to_do_ticket_completed"]
+[connection signal="ticket_completed" from="HBoxContainer/ColumnInProgress" to="." method="_on_column_in_progress_ticket_completed"]

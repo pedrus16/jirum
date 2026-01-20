@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://c7gr74swwthrq"]
+
+[ext_resource type="Script" uid="uid://dy1k3feffj6fd" path="res://ui/column.gd" id="1_4oqla"]
+[ext_resource type="Theme" uid="uid://df8hjg5ijcmef" path="res://theme.tres" id="1_j5f0g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6e0p"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.8175212, 0.81752133, 0.8175211, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_27fn8"]
+font_color = Color(0, 0, 0, 1)
+
+[node name="ColumnInProgress" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_m6e0p")
+script = ExtResource("1_4oqla")
+label = "Label"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Label"
+label_settings = SubResource("LabelSettings_27fn8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_j5f0g")
+
+[node name="Tickets" type="VBoxContainer" parent="VBoxContainer2/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[connection signal="child_entered_tree" from="VBoxContainer2/ScrollContainer/Tickets" to="." method="_on_tickets_child_entered_tree"]
+[connection signal="child_exiting_tree" from="VBoxContainer2/ScrollContainer/Tickets" to="." method="_on_tickets_child_exiting_tree"]

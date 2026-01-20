@@ -1,0 +1,116 @@
+[gd_scene load_steps=6 format=3 uid="uid://dosuswx5p04u2"]
+
+[ext_resource type="Script" uid="uid://fendviej1dd1" path="res://ui/ticket.gd" id="1_as2kg"]
+[ext_resource type="Texture2D" uid="uid://c6yloj6h3enat" path="res://assets/Keyboard & Mouse/Vector/keyboard_enter_outline.svg" id="2_1uyue"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_as2kg"]
+bg_color = Color(0.8474744, 0.84747446, 0.84747446, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0, 0, 0, 0.30980393)
+shadow_size = 2
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8aj0"]
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0, 0, 0, 0.105882354)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uyue"]
+bg_color = Color(0.7581918, 0.7581918, 0.7581917, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0, 0, 0, 0.30980393)
+shadow_size = 2
+shadow_offset = Vector2(0, 1)
+
+[node name="Ticket" type="Button"]
+custom_minimum_size = Vector2(0, 64)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.080783166, 0.08078342, 0.080783226, 1)
+theme_override_colors/font_hover_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_as2kg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u8aj0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1uyue")
+script = ExtResource("1_as2kg")
+valid_color = Color(0.47059083, 0.73434323, 0.39628613, 1)
+
+[node name="PanelContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EnterKeyIcon" type="TextureRect" parent="PanelContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -60.295044
+offset_top = -24.0
+offset_right = -12.295044
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_1uyue")
+expand_mode = 2
+
+[node name="ArrowIcon" type="TextureRect" parent="PanelContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -60.295044
+offset_top = -24.0
+offset_right = -12.295044
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_1uyue")
+expand_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="PanelContainer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "Label"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

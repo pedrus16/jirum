@@ -1,0 +1,4 @@
+[gd_resource type="Theme" format=3 uid="uid://df8hjg5ijcmef"]
+
+[resource]
+VBoxContainer/constants/separation = 19

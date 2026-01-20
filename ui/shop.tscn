@@ -1,0 +1,61 @@
+[gd_scene load_steps=3 format=3 uid="uid://7hkchvb3p1vv"]
+
+[ext_resource type="Script" uid="uid://hd7725kwp202" path="res://ui/shop.gd" id="1_foe6g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8pbbi"]
+bg_color = Color(0.7411765, 0.7411765, 0.7411765, 0.8745098)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.2784314)
+shadow_size = 16
+
+[node name="ShopPanel" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8pbbi")
+script = ExtResource("1_foe6g")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="BoxContainer" type="BoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+vertical = true
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+
+[node name="Button" type="Button" parent="MarginContainer/BoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Tickets give +1€"
+
+[node name="Button2" type="Button" parent="MarginContainer/BoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "+1 Ticket per Sprint"
+
+[node name="ButtonClose" type="Button" parent="MarginContainer/BoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Close
+"
+
+[connection signal="pressed" from="MarginContainer/BoxContainer/ButtonClose" to="." method="_on_button_close_pressed"]
