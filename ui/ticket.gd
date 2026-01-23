@@ -28,7 +28,25 @@ func update_rich_text():
 func set_label(_label: String) -> void:
 	label = _label
 	%Label.text = _label
+	
+func complete() -> void:
+	var dummy = duplicate()
+	get_tree().root.add_child(dummy)
+	dummy.size = Vector2(size)
+	dummy.position = Vector2(position)
+	dummy.pivot_offset = dummy.size / 2
+	dummy.top_level = true
+	var tween = create_tween()
+	tween.tween_property(dummy, "scale", Vector2(1.2, 1.2), 0.1).set_trans(Tween.TRANS_SPRING).set_ease(Tween.EASE_OUT)
 
+	tween.parallel().tween_property(dummy.get_node("GreenPanel"), "modulate", Color(1.0, 1.0, 1.0), 0.1)
+	tween.tween_property(dummy, "scale", Vector2(1, 1), 0.15).set_trans(Tween.TRANS_SPRING).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(
+		func():
+			%GreenPanel.modulate.a = 1.0
+			dummy.queue_free()
+	)
+	
 func _input(event: InputEvent) -> void:
 	if (event is not InputEventKey or not event.is_pressed()):
 		return

@@ -48,7 +48,7 @@ func _on_column_to_do_ticket_clicked(ticket: Ticket) -> void:
 	ticket.clicked.disconnect(_on_column_to_do_ticket_clicked)
 
 func _on_column_in_progress_ticket_completed(ticket: Ticket) -> void:
-	move_ticket_to_column(ticket, %ColumnDone)
+	move_ticket_to_column(ticket, %ColumnDone, 0.2, ticket.complete)
 	ticket.is_active = false
 	
 	sprint_completed_tickets += 1
@@ -61,7 +61,7 @@ func _on_column_in_progress_ticket_completed(ticket: Ticket) -> void:
 	)
 
 
-func move_ticket_to_column(ticket: Ticket, column: Column, duration := 0.2) -> void:
+func move_ticket_to_column(ticket: Ticket, column: Column, duration := 0.2, callback: Callable = Callable()) -> void:
 	var start_position = Vector2(ticket.global_position)
 	var start_placeholder = Container.new()
 	start_placeholder.custom_minimum_size = ticket.size
@@ -95,6 +95,9 @@ func move_ticket_to_column(ticket: Ticket, column: Column, duration := 0.2) -> v
 		column.add_ticket(ticket, end_placeholder.get_index())
 		column.remove_ticket(end_placeholder)
 		end_placeholder.queue_free()
+
+		if callback.is_valid():
+			callback.call()
 	)
 
 func start_sprint() -> void:
@@ -116,7 +119,7 @@ func start_sprint() -> void:
 
 
 func complete_sprint() -> void:
-	stats.tickets += 1
+	stats.tickets += sprint_completed_tickets
 	%TicketCountLabel.text = str(stats.tickets)
 			
 	stats.sprints += 1
